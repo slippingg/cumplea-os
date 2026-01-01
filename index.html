@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Felicidades Mamá!</title>
+    <style>
+        :root {
+            --dorado: #d4af37;
+            --rosa-claro: #fff5f7;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--rosa-claro);
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .header {
+            margin-top: 50px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3.5rem;
+            color: var(--dorado);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        /* Estilo del Contador */
+        #contador-container {
+            cursor: pointer;
+            background: white;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--dorado);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin: 40px 0;
+        }
+        #contador-container:hover {
+            transform: scale(1.05);
+        }
+        #numero {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--dorado);
+        }
+        .instruccion {
+            font-style: italic;
+            color: #888;
+            height: 20px;
+        }
+        /* Sección de Contenido Oculta */
+        #recuerdos {
+            display: none;
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 { color: var(--dorado); border-bottom: 2px solid var(--rosa-claro); padding-bottom: 10px; }
+        .indice {
+            text-align: left;
+            list-style: none;
+            padding: 0;
+        }
+        .indice li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        .indice strong { color: #555; font-size: 1.2rem; }
+        .media-placeholder {
+            background: #f9f9f9;
+            border: 1px dashed #ccc;
+            padding: 20px;
+            margin-top: 10px;
+            text-align: center;
+            color: #999;
+        }
+        img, video {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>¡Felicidades Mamá!</h1>
+        <p>Un pequeño viaje por tus mejores momentos</p>
+    </div>
+
+    <div id="contador-container" onclick="mostrarRecuerdos()">
+        <span id="numero">1</span>
+    </div>
+    <p class="instruccion" id="mensaje-guia">Cargando años...</p>
+
+    <div id="recuerdos">
+        <h2>Nuestros Recuerdos Favoritos</h2>
+        <ul class="indice">
+            
+            <li>
+                <strong>1. El inicio de todo</strong>
+                <p>Aquí puedes poner un texto sobre su infancia.</p>
+                <img src="https://via.placeholder.com/600x400?text=Tu+Foto+Aqui" alt="Recuerdo 1">
+            </li>
+
+            <li>
+                <strong>2. Un viaje inolvidable</strong>
+                <p>Descripción del video o momento especial.</p>
+                <div class="media-placeholder">
+                    [Aquí puedes insertar un video o más fotos]
+                </div>
+            </li>
+
+            <li>
+                <strong>50. ¡Llegamos a los 50!</strong>
+                <p>Un mensaje final lleno de amor para este gran día.</p>
+            </li>
+
+        </ul>
+    </div>
+
+    <script>
+        // Lógica del contador
+        let cuenta = 1;
+        const objetivo = 50;
+        const elementoNumero = document.getElementById('numero');
+        const mensajeGuia = document.getElementById('mensaje-guia');
+
+        const intervalo = setInterval(() => {
+            if (cuenta < objetivo) {
+                cuenta++;
+                elementoNumero.innerText = cuenta;
+            } else {
+                clearInterval(intervalo);
+                elementoNumero.style.color = "#d4af37";
+                mensajeGuia.innerText = "¡Haz clic en el 50!";
+                mensajeGuia.style.color = "#d4af37";
+                mensajeGuia.style.fontWeight = "bold";
+            }
+        }, 50); // Velocidad de la animación (50ms)
+
+        function mostrarRecuerdos() {
+            if (cuenta === 50) {
+                document.getElementById('recuerdos').style.display = 'block';
+                document.getElementById('recuerdos').scrollIntoView({ behavior: 'smooth' });
+                mensajeGuia.innerText = "❤️";
+            }
+        }
+    </script>
+
+</body>
+</html>
